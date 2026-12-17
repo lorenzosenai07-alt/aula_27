@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fatorial e Fibonacci com while e do-while</title>
+</head>
+<body>
+  <h1>Fatorial (while) e Fibonacci (do-while)</h1>
+  <p>Responda os dois <code>prompt</code> e veja os resultados no console (F12 → aba <strong>Console</strong>).</p>
+
+  <script>
+    // ==============================
+    // 1) FATORIAL com WHILE
+    // ==============================
+    const numero = parseInt(prompt("Digite um número para calcular o fatorial:"));
+
+    if (isNaN(numero) || numero < 0) {
+      console.log("Fatorial: digite um número inteiro igual ou maior que zero.");
+    } else {
+      let fatorial = 1;
+      let i = numero;
+
+      // Multiplica o acumulador por i, decrementando até chegar em 1
+      while (i > 1) {
+        fatorial *= i;
+        i--;
+      }
+
+      console.log(`Fatorial de ${numero}: ${fatorial}`);
+    }
+
+    // ==============================
+    // 2) FIBONACCI com DO-WHILE
+    // ==============================
+    const n = parseInt(prompt("Quantos números da sequência de Fibonacci você quer ver?"));
+
+    if (isNaN(n) || n < 1) {
+      console.log("Fibonacci: digite um número inteiro maior ou igual a 1.");
+    } else {
+      const sequencia = [];
+      let anterior = 0;
+      let atual = 1;
+      let contador = 0;
+
+      // O do-while executa o bloco ao menos uma vez (o primeiro termo sempre aparece)
+      do {
+        sequencia.push(anterior);
+
+        // Próximo termo: soma dos dois anteriores
+        const proximo = anterior + atual;
+        anterior = atual;
+        atual = proximo;
+
+        contador++;
+      } while (contador < n);
+
+      console.log(`Os primeiros ${n} números da sequência de Fibonacci:`);
+      console.log(sequencia.join(", "));
+    }
+  </script>
+</body>
+</html>
